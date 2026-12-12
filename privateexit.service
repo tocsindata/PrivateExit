@@ -1,0 +1,15 @@
+[Unit]
+Description=PrivateExit dedicated WireGuard gateway
+Wants=network-online.target
+After=network-online.target nftables.service
+ConditionPathExists=/etc/privateexit/settings.json
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/privateexit.py start
+ExecStopPost=/usr/bin/python3 -I /usr/local/sbin/privateexit.py stop
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
